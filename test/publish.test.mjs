@@ -19,7 +19,9 @@ for (const scenario of ['same repository', 'fork', 'posting disabled']) {
       base: { ref: 'main', sha: 'a'.repeat(40) },
     } }));
     writeFileSync(join(directory, 'report.md'), '## TestParity coverage');
-    writeFileSync(join(directory, 'report.json'), '{"passed":true,"structures":[]}');
+    writeFileSync(join(directory, 'report.json'), JSON.stringify({ passed: true, structures: [{ name: 'App', files: [
+      { source: 'src/A.php', test: 'tests/ATest.php', passed: true, lineCoverage: { lineHashes: ['c'.repeat(64)] } },
+    ] }] }));
     writeFileSync(output, '');
     const mock = `
       import assert from 'node:assert/strict';
@@ -33,6 +35,7 @@ for (const scenario of ['same repository', 'fork', 'posting disabled']) {
           assert.equal(url.searchParams.get('base_sha'), 'a'.repeat(40));
           assert.equal(JSON.parse(options.body).branch, 'pull/5');
           assert.equal(JSON.parse(options.body).sha, '${sha}');
+          assert.deepEqual(JSON.parse(options.body).report.structures[0].files, [{ source: 'src/A.php', test: 'tests/ATest.php', passed: true }]);
           return Response.json({ id: 10, reportPath: '/reports/${project}?branch=pull%2F5&run=10',
             comparison: { compared: 2, meanDelta: -3, widened: 0, narrowed: 2 } });
         }

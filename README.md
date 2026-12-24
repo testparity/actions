@@ -79,7 +79,7 @@ The Markdown report includes the gate outcome, and `baseline-comparison.json` is
 | `cli` | v1.5.0 PHAR | An installed executable or path relative to the working directory. |
 | `suite-coverage` | | Full-suite Clover XML file path. |
 | `fail-on-findings` | `true` | Set to `false` to report rule violations without failing CI. Errors generating a report still fail CI. |
-| `show-tests` | `false` | Include associated test names in the JSON report. |
+| `show-tests` | `false` | Forward `--show-tests` to the CLI. The JSON and Markdown reports list counts only, so it currently has no effect on them. |
 | `baseline-report` | | Base commit JSON report path relative to the working directory. Enables a regression gate independent of advisory mode. |
 | `post-on-pr` | `true` | Set to `false` to skip the comment. |
 | `comment-key` | `default` | Set a different key per project if several action steps post on the same PR. |

@@ -18,7 +18,7 @@ inputs:
     description: Fail the workflow when TestParity reports rule violations
     default: 'true'
   show-tests:
-    description: Include test names in report data
+    description: Forward --show-tests to the CLI; JSON and Markdown reports list counts only
     default: 'false'
   baseline-report:
     description: Base commit report.json path; fail on new failed rules or reduced associated coverage, even in advisory mode
