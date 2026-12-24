@@ -26,7 +26,9 @@ async function upload() {
   const request = {
     method: 'POST', redirect: 'error',
     headers: { Authorization: 'Bearer ' + env.TP_HOSTED_TOKEN, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ version: 1, branch, sha, report: JSON.parse(data('report.json')) }),
+    // Line evidence holds a hash per source line. The platform discards it, and large projects would exceed its body limit.
+    body: JSON.stringify({ version: 1, branch, sha, report: JSON.parse(data('report.json')) },
+      (key, value) => key === 'lineCoverage' ? undefined : value),
   };
   let response;
   for (let attempt = 0; attempt < 3; attempt++) {
